@@ -31,7 +31,7 @@
   .close-btn{background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--m)}
   .form-group{margin-bottom:12px}
   .form-group label{display:block;font-size:.85rem;font-weight:bold;margin-bottom:4px}
-  .form-group input,.form-group select,.form-group textarea{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:.9rem}
+  .form-group input,.form-group select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:.9rem}
   .pay-box{background:#f8fafc;border:1px dashed var(--p);padding:12px;border-radius:8px;margin-bottom:12px;font-size:.85rem;line-height:1.6}
   .submit-btn{width:100%;background:var(--p);color:#fff;border:none;padding:11px;border-radius:8px;font-weight:bold;font-size:.95rem;cursor:pointer}
 </style>
@@ -55,7 +55,6 @@
 
 <button class="fab" onclick="openModal('addModal')">+ أضف عقارك</button>
 
-<!-- نافذة إضافة عقار -->
 <div class="modal" id="addModal">
   <div class="modal-box">
     <div class="modal-head">
@@ -90,7 +89,6 @@
   </div>
 </div>
 
-<!-- نافذة الدفع وتمييز الإعلان VIP -->
 <div class="modal" id="vipModal">
   <div class="modal-box">
     <div class="modal-head">
@@ -127,7 +125,7 @@
 </div>
 
 <script>
-  const ADMIN_PHONE = "963900000000"; // ضع رقم واتسابك هنا بصيغة دولية بدون +
+  const ADMIN_PHONE = "963900000000";
 
   let ads = [
     {title:"منزل أرضي مساحة 140م مع حوش مستقل", type:"بيع", loc:"السفيرة - قرب المركز الثقافي", price:"220 مليون ل.س", phone:"963900000000", vip:true},
@@ -186,3 +184,5 @@
     const method = document.getElementById("vipMethod").value;
     const ref = document.getElementById("vipRef").value.trim();
     if (!adName || !ref) { alert("يرجى كتابة اسم العقار ورقم عملية التحويل"); return; }
+    const msg = `مرحباً إدارة دليل السفيرة العقاري، أرغب بتفعيل ميزة VIP لإعلاني:\n- العقار: ${adName}\n- طريقة الدفع: ${method}\n- رقم العملية: ${ref}`;
+    window.open(`https://wa.me{ADMIN_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
