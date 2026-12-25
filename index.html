@@ -1,256 +1,165 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عقارات السفيرة وريف حلب</title>
-    <style>
-        :root {
-            --primary: #0f4c81;
-            --gold: #f59e0b;
-            --gold-bg: #fffbeb;
-            --bg: #f3f4f6;
-            --text: #1f2937;
-            --white: #ffffff;
-            --green: #10b981;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); padding-bottom: 80px; }
-        
-        /* الهيدر */
-        header {
-            background: linear-gradient(135deg, var(--primary), #1e3a8a);
-            color: var(--white);
-            padding: 20px 15px;
-            text-align: center;
-            border-bottom-left-radius: 20px;
-            border-bottom-right-radius: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        header h1 { font-size: 1.4rem; margin-bottom: 5px; }
-        header p { font-size: 0.85rem; opacity: 0.9; }
-
-        /* شريط الفلترة */
-        .filters {
-            display: flex;
-            gap: 8px;
-            padding: 15px;
-            overflow-x: auto;
-            white-space: nowrap;
-        }
-        .filter-btn {
-            background: var(--white);
-            border: 1px solid #d1d5db;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            font-weight: bold;
-            color: var(--text);
-        }
-        .filter-btn.active {
-            background: var(--primary);
-            color: var(--white);
-            border-color: var(--primary);
-        }
-
-        /* قائمة العقارات */
-        .container { padding: 0 15px; max-width: 600px; margin: auto; }
-        .card {
-            background: var(--white);
-            border-radius: 15px;
-            padding: 15px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            position: relative;
-            border: 1px solid #e5e7eb;
-        }
-        /* تصميم الإعلان المميز المدفوع */
-        .card.vip {
-            background: var(--gold-bg);
-            border: 2px solid var(--gold);
-        }
-        .vip-badge {
-            background: var(--gold);
-            color: #fff;
-            font-size: 0.75rem;
-            font-weight: bold;
-            padding: 4px 10px;
-            border-radius: 12px;
-            display: inline-block;
-            margin-bottom: 8px;
-        }
-        .free-badge {
-            background: #e5e7eb;
-            color: #4b5563;
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 12px;
-            display: inline-block;
-            margin-bottom: 8px;
-        }
-        .card h3 { font-size: 1.1rem; margin-bottom: 6px; color: var(--primary); }
-        .meta { font-size: 0.85rem; color: #6b7280; margin-bottom: 10px; display: flex; gap: 12px; }
-        .price { font-size: 1.15rem; font-weight: bold; color: var(--green); margin-bottom: 12px; }
-        
-        /* الأزرار داخل البطاقة */
-        .card-actions { display: flex; gap: 8px; }
-        .btn {
-            flex: 1;
-            padding: 10px;
-            border: none;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 0.85rem;
-            cursor: pointer;
-            text-align: center;
-            text-decoration: none;
-        }
-        .btn-whatsapp { background: #25D366; color: white; }
-        .btn-boost { background: var(--gold); color: white; }
-
-        /* الزر العائم لإضافة عقار */
-        .fab {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--primary);
-            color: white;
-            padding: 14px 28px;
-            border-radius: 30px;
-            font-weight: bold;
-            font-size: 1rem;
-            border: none;
-            box-shadow: 0 4px 15px rgba(15, 76, 129, 0.4);
-            cursor: pointer;
-            z-index: 100;
-            width: 85%;
-            max-width: 400px;
-        }
-
-        /* النوافذ المنبثقة (Modals) */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
-            z-index: 200;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-        }
-        .modal-content {
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            width: 100%;
-            max-width: 450px;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .close-btn { font-size: 1.5rem; cursor: pointer; border: none; background: none; }
-        
-        .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; font-size: 0.85rem; margin-bottom: 4px; font-weight: bold; }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem;
-        }
-
-        /* باقات الربح المدفوعة */
-        .plan-box {
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-            padding: 12px;
-            margin-bottom: 10px;
-            background: #f9fafb;
-        }
-        .plan-box.featured { border-color: var(--gold); background: var(--gold-bg); }
-        .plan-title { font-weight: bold; color: var(--primary); font-size: 1rem; }
-        .plan-price { color: var(--green); font-weight: bold; margin: 4px 0; }
-        .plan-desc { font-size: 0.8rem; color: #4b5563; margin-bottom: 8px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل السفيرة العقاري</title>
+<style>
+:root{--p:#0f4c81;--g:#f59e0b;--gb:#fffbeb;--bg:#f3f4f6;--t:#1f2937;--w:#fff;--gr:#10b981}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,Arial,sans-serif}
+body{background:var(--bg);color:var(--t);padding-bottom:80px}
+header{background:linear-gradient(135deg,var(--p),#1e3a8a);color:var(--w);padding:20px 15px;text-align:center;border-radius:0 0 20px 20px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+header h1{font-size:1.3rem;margin-bottom:5px}
+header p{font-size:.85rem;opacity:.9}
+.filters{display:flex;gap:8px;padding:15px;overflow-x:auto;white-space:nowrap}
+.f-btn{background:var(--w);border:1px solid #d1d5db;padding:8px 16px;border-radius:20px;font-size:.85rem;cursor:pointer;font-weight:bold}
+.f-btn.active{background:var(--p);color:var(--w);border-color:var(--p)}
+.container{padding:0 15px;max-width:600px;margin:auto}
+.card{background:var(--w);border-radius:15px;padding:15px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.06);border:1px solid #e5e7eb}
+.card.vip{background:var(--gb);border:2px solid var(--g)}
+.badge{font-size:.75rem;font-weight:bold;padding:4px 10px;border-radius:12px;display:inline-block;margin-bottom:8px}
+.b-vip{background:var(--g);color:#fff}
+.b-free{background:#e5e7eb;color:#4b5563}
+.card h3{font-size:1.1rem;margin-bottom:6px;color:var(--p)}
+.meta{font-size:.85rem;color:#6b7280;margin-bottom:8px;display:flex;gap:12px}
+.desc{font-size:.9rem;margin-bottom:10px;line-height:1.4}
+.price{font-size:1.15rem;font-weight:bold;color:var(--gr);margin-bottom:12px}
+.actions{display:flex;gap:8px}
+.btn{flex:1;padding:10px;border:none;border-radius:10px;font-weight:bold;font-size:.85rem;cursor:pointer;text-align:center;text-decoration:none;color:#fff}
+.btn-wa{background:#25D366}
+.btn-vip{background:var(--g)}
+.fab{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--p);color:#fff;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:1rem;border:none;box-shadow:0 4px 15px rgba(15,76,129,.4);cursor:pointer;z-index:100;width:85%;max-width:400px}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:200;justify-content:center;align-items:center;padding:15px}
+.m-box{background:#fff;padding:20px;border-radius:15px;width:100%;max-width:450px;max-height:90vh;overflow-y:auto}
+.m-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.close{font-size:1.5rem;cursor:pointer;border:none;background:none}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:.85rem;margin-bottom:4px;font-weight:bold}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:.95rem}
+.plan{border:1px solid #e5e7eb;border-radius:10px;padding:12px;margin-bottom:10px;background:#f9fafb}
+.plan.feat{border-color:var(--g);background:var(--gb)}
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>🏠 عقارات السفيرة وريف حلب</h1>
-        <p>بيع • شراء • إيجار — انشر عقارك مجاناً أو ميّزه للبيع السريع</p>
-    </header>
+<header>
+<h1>🏠 دليل السفيرة العقاري</h1>
+<p>عقارات السفيرة وريف حلب — انشر مجاناً أو ميّز عقارك</p>
+</header>
 
-    <div class="filters">
-        <button class="filter-btn active" onclick="filterProps('all', this)">الكل</button>
-        <button class="filter-btn" onclick="filterProps('السفيرة', this)">مدينة السفيرة</button>
-        <button class="filter-btn" onclick="filterProps('ريف حلب', this)">ريف حلب</button>
-        <button class="filter-btn" onclick="filterProps('أراضي', this)">أراضي زراعية/بناء</button>
-    </div>
+<div class="filters">
+<button class="f-btn active" onclick="filterP('all',this)">الكل</button>
+<button class="f-btn" onclick="filterP('السفيرة',this)">مدينة السفيرة</button>
+<button class="f-btn" onclick="filterP('ريف حلب',this)">ريف حلب</button>
+<button class="f-btn" onclick="filterP('أراضي',this)">أراضي</button>
+</div>
 
-    <div class="container" id="listings"></div>
+<div class="container" id="list"></div>
+<button class="fab" onclick="openM('addM')">+ أضف عقارك مجاناً الآن</button>
 
-    <button class="fab" onclick="openModal('addModal')">+ أضف عقارك مجاناً الآن</button>
+<div class="modal" id="addM">
+<div class="m-box">
+<div class="m-head"><h3>إضافة عقار (مجاناً)</h3><button class="close" onclick="closeM('addM')">&times;</button></div>
+<form onsubmit="addP(event)">
+<div class="fg"><label>عنوان الإعلان</label><input type="text" id="t" required placeholder="مثال: منزل طابقين للبيع"></div>
+<div class="fg"><label>المنطقة</label><select id="a"><option value="السفيرة">مدينة السفيرة</option><option value="ريف حلب">ريف حلب</option><option value="أراضي">أراضي زراعية/بناء</option></select></div>
+<div class="fg"><label>النوع</label><select id="ty"><option value="للبيع">للبيع</option><option value="للإيجار">للإيجار</option></select></div>
+<div class="fg"><label>السعر المطلوب</label><input type="text" id="pr" required placeholder="مثال: 15,000$ أو 150 مليون"></div>
+<div class="fg"><label>رقم الواتساب</label><input type="tel" id="ph" required placeholder="09xxxxxxxx"></div>
+<div class="fg"><label>المواصفات</label><textarea id="d" rows="3" placeholder="المساحة، الاتجاه، الطابو..."></textarea></div>
+<button type="submit" class="btn btn-wa" style="width:100%;font-size:1rem">نشر العقار مجاناً</button>
+</form>
+</div>
+</div>
 
-    <!-- نافذة إضافة عقار مجاني -->
-    <div class="modal" id="addModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>إضافة عقار جديد (مجاناً)</h3>
-                <button class="close-btn" onclick="closeModal('addModal')">&times;</button>
-            </div>
-            <form onsubmit="addProperty(event)">
-                <div class="form-group">
-                    <label>عنوان الإعلان (مثال: منزل طابقين للبيع)</label>
-                    <input type="text" id="pTitle" required placeholder="اكتب عنواناً واضحاً...">
-                </div>
-                <div class="form-group">
-                    <label>المنطقة</label>
-                    <select id="pArea">
-                        <option value="السفيرة">مدينة السفيرة</option>
-                        <option value="ريف حلب">ريف حلب</option>
-                        <option value="أراضي">أراضي زراعية / محاضر</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>النوع</label>
-                    <select id="pType">
-                        <option value="للبيع">للبيع</option>
-                        <option value="للإيجار">للإيجار</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>السعر المطلوب</label>
-                    <input type="text" id="pPrice" required placeholder="مثال: 15,000$ أو 150 مليون ل.س">
-                </div>
-                <div class="form-group">
-                    <label>رقم التواصل (واتساب / اتصال)</label>
-                    <input type="tel" id="pPhone" required placeholder="09xxxxxxxx">
-                </div>
-                <div class="form-group">
-                    <label>تفاصيل إضافية (المساحة، الاتجاه، الطابو)</label>
-                    <textarea id="pDesc" rows="3" placeholder="اكتب مواصفات العقار..."></textarea>
-                </div>
-                <button type="submit" class="btn btn-whatsapp" style="width:100%; font-size:1rem;">نشر العقار مجاناً</button>
-            </form>
-        </div>
-    </div>
+<div class="modal" id="vipM">
+<div class="m-box">
+<div class="m-head"><h3>🚀 ميّز عقارك للبيع السريع</h3><button class="close" onclick="closeM('vipM')">&times;</button></div>
+<div class="plan feat">
+<div style="font-weight:bold;color:var(--p)">👑 باقة الإعلان الذهبي (VIP)</div>
+<div style="color:var(--gr);font-weight:bold;margin:4px 0">50,000 ل.س / أسبوعياً</div>
+<div style="font-size:.8rem;margin-bottom:8px">تثبيت في أعلى الصفحة + إطار ذهبي مميز.</div>
+<button class="btn btn-vip" style="width:100%" onclick="orderVip('الباقة الذهبية VIP')">اطلب التفعيل عبر واتساب</button>
+</div>
+<div class="plan">
+<div style="font-weight:bold;color:var(--p)">📸 تصوير وتسويق مباشر</div>
+<div style="color:var(--gr);font-weight:bold;margin:4px 0">100,000 ل.س أو عمولة 1%</div>
+<div style="font-size:.8rem;margin-bottom:8px">نزور عقارك ونصوره ونجلب لك المشترين.</div>
+<button class="btn btn-wa" style="width:100%" onclick="orderVip('خدمة التصوير والتسويق')">احجز موعداً الآن</button>
+</div>
+</div>
+</div>
 
-    <!-- نافذة الميزات المدفوعة (الربح) -->
-    <div class="modal" id="vipModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>🚀 ميّز عقارك وضاعف المشاهدات</h3>
-                <button class="close-btn" onclick="closeModal('vipModal')">&times;</button>
-            </div>
-            <p style="font-size:0.85rem; margin-bottom:12px; color:#4b5563;">اختر إحدى الباقات المدفوعة لتثبيت عقارك في المقدمة والوصول للمشترين الجادين في السفيرة وحلب:</p>
-            
-            <div class="plan-box featured">
-                <div class="plan-title">👑 باقة الإعلان الذهبي (VIP)</div>
-                <div class="plan-price">التكلفة: 50,000 ل.س / أسبوعياً</div>
-                <div class="plan-desc">تثبيت العقار في أعلى الصفحة الرئيسية + إطار ذهبي مميز + نشره على مجموعاتنا.</div>
-                <button class="btn btn-boost" style="width:100%" onclick="orderVip('الباقة الذهبية VIP')">اطلب التفعيل عبر واتساب</button>
-            </div>
+<script>
+const ADMIN_WA = "963900000000";
 
-            <div class="plan-box">
-                <div class="plan-title">📸 خدمة التصوير والتسويق المباشر</div>
-                <div class="plan-price">التكلفة: 100,000 ل.س أو عمولة 1% عند البيع</div>
-index.html
+const defaultData = [
+{id:1,t:"منزل أرضي مستقل - الحي الشرقي",a:"السفيرة",ty:"للبيع",pr:"28,000 $",ph:"963900000000",d:"مساحة 200 متر، طابو أخضر، جاهز للسكن.",vip:true},
+{id:2,t:"أرض زراعية زيتون - طريق خناصر",a:"أراضي",ty:"للبيع",pr:"12,000 $",ph:"963900000000",d:"5 دونم، بئر ماء، قريبة من العام.",vip:true},
+{id:3,t:"شقة طابق ثاني - وسط المدينة",a:"السفيرة",ty:"للبيع",pr:"110 مليون ل.س",ph:"963900000000",d:"120 متر على العظم، اتجاه قبلي.",vip:false}
+];
+
+let props = JSON.parse(localStorage.getItem('safira_props')) || defaultData;
+let selTitle = "";
+
+function render(f='all'){
+const box = document.getElementById('list');
+box.innerHTML = '';
+const sorted = [...props].sort((a,b)=>b.vip - a.vip);
+sorted.forEach(p=>{
+if(f!=='all' && p.a!==f) return;
+box.innerHTML += `
+<div class="card ${p.vip?'vip':''}">
+<span class="badge ${p.vip?'b-vip':'b-free'}">${p.vip?'⭐ إعلان مميز VIP':'إعلان مجاني'}</span>
+<h3>${p.t}</h3>
+<div class="meta"><span>📍 ${p.a}</span><span>🏷️ ${p.ty}</span></div>
+<div class="desc">${p.d}</div>
+<div class="price">💰 ${p.pr}</div>
+<div class="actions">
+<a class="btn btn-wa" href="https://wa.me{p.ph}?text=${encodeURIComponent('مرحباً، أستفسر عن عقارك: '+p.t)}" target="_blank">واتساب المعلن</a>
+${!p.vip?`<button class="btn btn-vip" onclick="openVip('${p.t}')">🚀 ميّز إعلانك</button>`:''}
+</div>
+</div>`;
+});
+}
+
+function filterP(a,btn){
+document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+render(a);
+}
+
+function openM(id){document.getElementById(id).style.display='flex'}
+function closeM(id){document.getElementById(id).style.display='none'}
+function openVip(t){selTitle=t;openM('vipM')}
+
+function orderVip(plan){
+const msg = `مرحباً إدارة دليل السفيرة، أرغب بالاشتراك في (${plan}) لعقاري: ${selTitle}`;
+window.open(`https://wa.me{ADMIN_WA}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function addP(e){
+e.preventDefault();
+let ph = document.getElementById('ph').value.trim();
+if(ph.startsWith('09')) ph = '963' + ph.substring(1);
+props.unshift({
+id:Date.now(),
+t:document.getElementById('t').value,
+a:document.getElementById('a').value,
+ty:document.getElementById('ty').value,
+pr:document.getElementById('pr').value,
+ph:ph,
+d:document.getElementById('d').value,
+vip:false
+});
+localStorage.setItem('safira_props', JSON.stringify(props));
+render();
+closeM('addM');
+e.target.reset();
+alert('تم نشر عقارك وحفظه بنجاح!');
+}
+
+render();
+</script>
+</body>
+</html>
