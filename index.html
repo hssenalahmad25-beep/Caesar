@@ -7,250 +7,330 @@
     <style>
         :root {
             --primary: #0f4c81;
-            --gold: #f59e0b;
-            --gold-bg: #fffbeb;
-            --bg: #f3f4f6;
-            --text: #1f2937;
-            --white: #ffffff;
-            --green: #10b981;
+            --primary-dark: #093154;
+            --accent: #f39c12;
+            --whatsapp: #25d366;
+            --bg: #f4f6f9;
+            --card-bg: #ffffff;
+            --text: #222222;
+            --text-muted: #666666;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); padding-bottom: 80px; }
-        
-        /* الهيدر */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 90px;
+        }
         header {
-            background: linear-gradient(135deg, var(--primary), #1e3a8a);
-            color: var(--white);
-            padding: 20px 15px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 25px 15px 30px;
             text-align: center;
-            border-bottom-left-radius: 20px;
-            border-bottom-right-radius: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
-        header h1 { font-size: 1.4rem; margin-bottom: 5px; }
-        header p { font-size: 0.85rem; opacity: 0.9; }
-
-        /* شريط الفلترة */
+        header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
         .filters {
             display: flex;
             gap: 8px;
-            padding: 15px;
             overflow-x: auto;
-            white-space: nowrap;
+            padding: 15px;
+            scrollbar-width: none;
+        }
+        .filters::-webkit-scrollbar {
+            display: none;
         }
         .filter-btn {
-            background: var(--white);
-            border: 1px solid #d1d5db;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            font-weight: bold;
+            background: white;
+            border: 1px solid #ddd;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
             color: var(--text);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.04);
         }
         .filter-btn.active {
             background: var(--primary);
-            color: var(--white);
+            color: white;
             border-color: var(--primary);
         }
-
-        /* قائمة العقارات */
-        .container { padding: 0 15px; max-width: 600px; margin: auto; }
-        .card {
-            background: var(--white);
-            border-radius: 15px;
-            padding: 15px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            position: relative;
-            border: 1px solid #e5e7eb;
+        .container {
+            padding: 0 15px;
+            max-width: 600px;
+            margin: 0 auto;
         }
-        /* تصميم الإعلان المميز المدفوع */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            border: 1px solid #eee;
+            position: relative;
+        }
         .card.vip {
-            background: var(--gold-bg);
-            border: 2px solid var(--gold);
+            border: 2px solid var(--accent);
+            background: #fffdf8;
         }
         .vip-badge {
-            background: var(--gold);
-            color: #fff;
+            background: var(--accent);
+            color: white;
             font-size: 0.75rem;
             font-weight: bold;
-            padding: 4px 10px;
+            padding: 3px 10px;
             border-radius: 12px;
             display: inline-block;
             margin-bottom: 8px;
         }
-        .free-badge {
-            background: #e5e7eb;
-            color: #4b5563;
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 12px;
-            display: inline-block;
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
             margin-bottom: 8px;
+            gap: 10px;
         }
-        .card h3 { font-size: 1.1rem; margin-bottom: 6px; color: var(--primary); }
-        .meta { font-size: 0.85rem; color: #6b7280; margin-bottom: 10px; display: flex; gap: 12px; }
-        .price { font-size: 1.15rem; font-weight: bold; color: var(--green); margin-bottom: 12px; }
-        
-        /* الأزرار داخل البطاقة */
-        .card-actions { display: flex; gap: 8px; }
-        .btn {
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+        .card-price {
+            font-weight: bold;
+            color: #d35400;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .card-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: #eef3f8;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .action-btn {
             flex: 1;
             padding: 10px;
-            border: none;
             border-radius: 10px;
-            font-weight: bold;
-            font-size: 0.85rem;
-            cursor: pointer;
             text-align: center;
             text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: none;
+            cursor: pointer;
         }
-        .btn-whatsapp { background: #25D366; color: white; }
-        .btn-boost { background: var(--gold); color: white; }
-
-        /* الزر العائم لإضافة عقار */
+        .btn-wa {
+            background: var(--whatsapp);
+            color: white;
+        }
+        .btn-call {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-vip {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            flex: 0.4;
+        }
         .fab {
             position: fixed;
             bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
             background: var(--primary);
             color: white;
-            padding: 14px 28px;
-            border-radius: 30px;
-            font-weight: bold;
-            font-size: 1rem;
             border: none;
-            box-shadow: 0 4px 15px rgba(15, 76, 129, 0.4);
+            padding: 15px;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(15, 76, 129, 0.4);
             cursor: pointer;
             z-index: 100;
-            width: 85%;
-            max-width: 400px;
         }
-
-        /* النوافذ المنبثقة (Modals) */
         .modal {
             display: none;
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             background: rgba(0,0,0,0.6);
-            z-index: 200;
-            justify-content: center;
+            z-index: 1000;
             align-items: center;
+            justify-content: center;
             padding: 15px;
+        }
+        .modal.show {
+            display: flex;
         }
         .modal-content {
             background: white;
-            padding: 20px;
-            border-radius: 15px;
             width: 100%;
-            max-width: 450px;
+            max-width: 500px;
+            border-radius: 20px;
+            padding: 20px;
             max-height: 90vh;
             overflow-y: auto;
         }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .close-btn { font-size: 1.5rem; cursor: pointer; border: none; background: none; }
-        
-        .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; font-size: 0.85rem; margin-bottom: 4px; font-weight: bold; }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
         .form-group input, .form-group select, .form-group textarea {
-            width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem;
-        }
-
-        /* باقات الربح المدفوعة */
-        .plan-box {
-            border: 1px solid #e5e7eb;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
             border-radius: 10px;
-            padding: 12px;
-            margin-bottom: 10px;
-            background: #f9fafb;
+            font-size: 0.95rem;
         }
-        .plan-box.featured { border-color: var(--gold); background: var(--gold-bg); }
-        .plan-title { font-weight: bold; color: var(--primary); font-size: 1rem; }
-        .plan-price { color: var(--green); font-weight: bold; margin: 4px 0; }
-        .plan-desc { font-size: 0.8rem; color: #4b5563; margin-bottom: 8px; }
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .plan-box {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .plan-box.featured {
+            border: 2px solid var(--accent);
+            background: #fffdf8;
+        }
+        .plan-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .plan-price {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        .plan-desc {
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 12px;
+        }
+        .empty-msg {
+            text-align: center;
+            padding: 40px 20px;
+            color: #777;
+        }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>🏠 عقارات السفيرة وريف حلب</h1>
-        <p>بيع • شراء • إيجار — انشر عقارك مجاناً أو ميّزه للبيع السريع</p>
-    </header>
+<header>
+    <h1>🏠 عقارات السفيرة وريف حلب</h1>
+    <p>بيع • شراء • إيجار — انشر عقارك مجاناً أو ميّزه للبيع السريع</p>
+</header>
 
-    <div class="filters">
-        <button class="filter-btn active" onclick="filterProps('all', this)">الكل</button>
-        <button class="filter-btn" onclick="filterProps('السفيرة', this)">مدينة السفيرة</button>
-        <button class="filter-btn" onclick="filterProps('ريف حلب', this)">ريف حلب</button>
-        <button class="filter-btn" onclick="filterProps('أراضي', this)">أراضي زراعية/بناء</button>
-    </div>
+<div class="filters">
+    <button class="filter-btn active" onclick="filterProperties('الكل', this)">الكل</button>
+    <button class="filter-btn" onclick="filterProperties('مدينة السفيرة', this)">مدينة السفيرة</button>
+    <button class="filter-btn" onclick="filterProperties('ريف حلب', this)">ريف حلب</button>
+    <button class="filter-btn" onclick="filterProperties('أراضي زراعية', this)">أراضي زراعية</button>
+    <button class="filter-btn" onclick="filterProperties('إيجار', this)">إيجار</button>
+</div>
 
-    <div class="container" id="listings"></div>
+<div class="container" id="listings"></div>
 
-    <button class="fab" onclick="openModal('addModal')">+ أضف عقارك مجاناً الآن</button>
+<button class="fab" onclick="openModal('addModal')">+ أضف عقارك مجاناً الآن</button>
 
-    <!-- نافذة إضافة عقار مجاني -->
-    <div class="modal" id="addModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>إضافة عقار جديد (مجاناً)</h3>
-                <button class="close-btn" onclick="closeModal('addModal')">&times;</button>
-            </div>
-            <form onsubmit="addProperty(event)">
-                <div class="form-group">
-                    <label>عنوان الإعلان (مثال: منزل طابقين للبيع)</label>
-                    <input type="text" id="pTitle" required placeholder="اكتب عنواناً واضحاً...">
-                </div>
-                <div class="form-group">
-                    <label>المنطقة</label>
-                    <select id="pArea">
-                        <option value="السفيرة">مدينة السفيرة</option>
-                        <option value="ريف حلب">ريف حلب</option>
-                        <option value="أراضي">أراضي زراعية / محاضر</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>النوع</label>
-                    <select id="pType">
-                        <option value="للبيع">للبيع</option>
-                        <option value="للإيجار">للإيجار</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>السعر المطلوب</label>
-                    <input type="text" id="pPrice" required placeholder="مثال: 15,000$ أو 150 مليون ل.س">
-                </div>
-                <div class="form-group">
-                    <label>رقم التواصل (واتساب / اتصال)</label>
-                    <input type="tel" id="pPhone" required placeholder="09xxxxxxxx">
-                </div>
-                <div class="form-group">
-                    <label>تفاصيل إضافية (المساحة، الاتجاه، الطابو)</label>
-                    <textarea id="pDesc" rows="3" placeholder="اكتب مواصفات العقار..."></textarea>
-                </div>
-                <button type="submit" class="btn btn-whatsapp" style="width:100%; font-size:1rem;">نشر العقار مجاناً</button>
-            </form>
+<!-- نافذة إضافة عقار مجاني -->
+<div class="modal" id="addModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>إضافة عقار جديد (مجاناً)</h3>
+            <button class="close-btn" onclick="closeModal('addModal')">&times;</button>
         </div>
-    </div>
-
-    <!-- نافذة الميزات المدفوعة (الربح) -->
-    <div class="modal" id="vipModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>🚀 ميّز عقارك وضاعف المشاهدات</h3>
-                <button class="close-btn" onclick="closeModal('vipModal')">&times;</button>
+        <form onsubmit="addProperty(event)">
+            <div class="form-group">
+                <label>عنوان الإعلان (مثال: منزل طابقين للبيع)</label>
+                <input type="text" id="pTitle" required placeholder="اكتب عنوان واضح للعقار...">
             </div>
-            <p style="font-size:0.85rem; margin-bottom:12px; color:#4b5563;">اختر إحدى الباقات المدفوعة لتثبيت عقارك في المقدمة والوصول للمشترين الجادين في السفيرة وحلب:</p>
-            
-            <div class="plan-box featured">
-                <div class="plan-title">👑 باقة الإعلان الذهبي (VIP)</div>
-                <div class="plan-price">التكلفة: 50,000 ل.س / أسبوعياً</div>
-                <div class="plan-desc">تثبيت العقار في أعلى الصفحة الرئيسية + إطار ذهبي مميز + نشره على مجموعاتنا.</div>
-                <button class="btn btn-boost" style="width:100%" onclick="orderVip('الباقة الذهبية VIP')">اطلب التفعيل عبر واتساب</button>
+            <div class="form-group">
+                <label>المنطقة</label>
+                <select id="pArea">
+                    <option value="مدينة السفيرة">مدينة السفيرة</option>
+                    <option value="ريف حلب">ريف حلب</option>
+                    <option value="أراضي زراعية">أراضي زراعية</option>
+                </select>
             </div>
-
-            <div class="plan-box">
-                <div class="plan-title">📸 خدمة التصوير والتسويق المباشر</div>
-                <div class="plan-price">التكلفة: 100,000 ل.س أو عمولة 1% عند البيع</div>
-index.html
+            <div class="form-group">
+                <label>النوع</label>
+                <select id="pType">
+                    <option value="بيع">بيع</option>
+                    <option value="إيجار">إيجار</option>
